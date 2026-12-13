@@ -1,0 +1,16 @@
+---
+import DashboardLayout from '../layouts/DashboardLayout.astro';
+import { SettingsView } from '../components/settings/SettingsView';
+import { getDashboardSummary } from '../lib/providers/status';
+
+export const prerender = false;
+
+const initialSummary = await getDashboardSummary();
+---
+
+<DashboardLayout
+  title="API Settings"
+  description="Configure theme, India/INR market defaults, Cloudflare bindings, and optional provider credentials."
+>
+  <SettingsView client:load initialSummary={initialSummary} />
+</DashboardLayout>

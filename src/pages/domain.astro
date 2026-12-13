@@ -1,0 +1,14 @@
+---
+import DashboardLayout from '../layouts/DashboardLayout.astro';
+import { DomainAnalyzerView } from '../components/tools/DomainAnalyzerView';
+
+export const prerender = false;
+const q = Astro.url.searchParams.get('q') ?? '';
+---
+
+<DashboardLayout
+  title="Domain Analyzer"
+  description="Inspect RDAP registration, DNS records, HTTP status, redirects, SSL signals, metadata, and detected tech stack."
+>
+  <DomainAnalyzerView client:load initialQuery={q} />
+</DashboardLayout>

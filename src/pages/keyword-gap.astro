@@ -1,0 +1,13 @@
+---
+import DashboardLayout from '../layouts/DashboardLayout.astro';
+import { KeywordGapView } from '../components/tools/KeywordGapView';
+
+export const prerender = false;
+---
+
+<DashboardLayout
+  title="Keyword Gap"
+  description="Identify keywords competitors cover that your website misses, plus shared and commercial-gap opportunities."
+>
+  <KeywordGapView client:load />
+</DashboardLayout>

@@ -1,0 +1,113 @@
+---
+import '../styles/global.css';
+import { env } from 'cloudflare:workers';
+import { getAuthConfigState } from '../lib/security/auth';
+
+export const prerender = false;
+
+const envRec = env as unknown as Record<string, unknown>;
+const authState = await getAuthConfigState(envRec, env.DB);
+const nextPath = Astro.url.searchParams.get('next') ?? '/';
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Unlock Workspace — VijaySEO</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>
+      (function () {
+        try {
+          var t = localStorage.getItem('vijayseo:theme');
+          if (t === 'light' || t === 'dark') {
+            document.documentElement.dataset.theme = t;
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="flex min-h-screen items-center justify-center p-4">
+    <main class="workspace-surface w-full max-w-md rounded-2xl p-6 sm:p-8">
+      <h1 class="text-xl font-semibold text-[var(--text-primary)]">
+        VijaySEO Workspace Access
+      </h1>
+      <p class="mt-1.5 text-xs text-[var(--text-secondary)]">
+        {authState.enabled
+          ? 'Enter your workspace passphrase to unlock personal SEO research and API settings.'
+          : 'Workspace lock is currently disabled. You can set a passphrase anytime in API Settings.'}
+      </p>
+
+      {authState.enabled ? (
+        <form id="login-form" class="mt-5 space-y-4">
+          <div>
+            <label
+              for="pin-input"
+              class="block text-xs font-medium text-[var(--text-secondary)]"
+            >
+              Access Passphrase
+            </label>
+            <input
+              id="pin-input"
+              name="pin"
+              type="password"
+              required
+              autocomplete="current-password"
+              placeholder="Enter workspace passphrase..."
+              class="mt-1.5 h-11 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-input)] px-3.5 text-sm text-[var(--text-primary)] focus:border-indigo-500 focus:outline-none"
+            />
+          </div>
+          <div
+            id="login-error"
+            class="hidden rounded-xl badge-danger px-3 py-2 text-xs font-medium"
+          ></div>
+          <button
+            type="submit"
+            class="btn-primary h-11 w-full rounded-xl text-sm"
+          >
+            Unlock Workspace
+          </button>
+        </form>
+      ) : (
+        <div class="mt-5">
+          <a
+            href="/"
+            class="btn-primary inline-flex h-11 w-full items-center justify-center rounded-xl text-sm"
+          >
+            Open Workspace
+          </a>
+        </div>
+      )}
+    </main>
+
+    <script is:inline define:vars={{ nextPath }}>
+      var form = document.getElementById('login-form');
+      if (form) {
+        form.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          var errBox = document.getElementById('login-error');
+          var input = document.getElementById('pin-input');
+          errBox.classList.add('hidden');
+          try {
+            var res = await fetch('/api/auth/login', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ pin: input.value }),
+            });
+            var data = await res.json();
+            if (!res.ok || !data.ok) {
+              errBox.textContent = data.error || 'Invalid passphrase.';
+              errBox.classList.remove('hidden');
+              return;
+            }
+            window.location.href = nextPath.startsWith('/') ? nextPath : '/';
+          } catch (err) {
+            errBox.textContent = 'Network error while unlocking workspace.';
+            errBox.classList.remove('hidden');
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+---
+import DashboardLayout from '../layouts/DashboardLayout.astro';
+import { TrafficCheckerView } from '../components/tools/TrafficCheckerView';
+
+export const prerender = false;
+const q = Astro.url.searchParams.get('q') ?? '';
+---
+
+<DashboardLayout
+  title="Traffic Checker"
+  description="Analyze third-party traffic estimates when configured, or verified Search Console traffic for owned domains."
+>
+  <TrafficCheckerView client:load initialQuery={q} />
+</DashboardLayout>

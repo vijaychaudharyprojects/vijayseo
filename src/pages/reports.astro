@@ -1,0 +1,13 @@
+---
+import DashboardLayout from '../layouts/DashboardLayout.astro';
+import { ReportsView } from '../components/tools/ReportsView';
+
+export const prerender = false;
+---
+
+<DashboardLayout
+  title="Reports"
+  description="Generate printable PDF-ready reports and export CSV or JSON datasets from domain, keyword, and audit runs."
+>
+  <ReportsView client:load />
+</DashboardLayout>

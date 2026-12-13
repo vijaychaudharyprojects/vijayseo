@@ -1,0 +1,14 @@
+---
+import DashboardLayout from '../layouts/DashboardLayout.astro';
+import { TechCheckerView } from '../components/tools/TechCheckerView';
+
+export const prerender = false;
+const q = Astro.url.searchParams.get('q') ?? '';
+---
+
+<DashboardLayout
+  title="Technology Checker"
+  description="Detect CMS, frameworks, CDN, hosting signals, analytics, ad networks, and security headers with explicit evidence."
+>
+  <TechCheckerView client:load initialQuery={q} />
+</DashboardLayout>

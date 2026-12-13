@@ -1,0 +1,26 @@
+---
+import DashboardLayout from '../layouts/DashboardLayout.astro';
+
+export const prerender = false;
+---
+
+<DashboardLayout
+  title="Page Not Found"
+  description="The requested VijaySEO workspace route does not exist."
+>
+  <div class="workspace-surface rounded-2xl p-8 text-center">
+    <p class="font-mono text-sm text-indigo-400">404</p>
+    <h2 class="mt-2 text-lg font-semibold text-[var(--text-primary)]">
+      Workspace route not found
+    </h2>
+    <p class="mt-1 text-xs text-[var(--text-secondary)]">
+      Use the sidebar navigation to jump to any of the 17 SEO intelligence modules.
+    </p>
+    <a
+      href="/"
+      class="mt-5 inline-flex h-10 items-center justify-center rounded-xl bg-indigo-600 px-5 text-xs font-semibold text-white hover:bg-indigo-500"
+    >
+      Back to Overview
+    </a>
+  </div>
+</DashboardLayout>

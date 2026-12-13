@@ -1,0 +1,250 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-canvas: #070b14;
+  --bg-surface: #0d1322;
+  --bg-elevated: #121a2e;
+  --bg-input: #0a101d;
+  --bg-hover: rgba(148, 163, 184, 0.1);
+  --bg-active: rgba(99, 102, 241, 0.18);
+  --border-subtle: rgba(148, 163, 184, 0.18);
+  --border-strong: rgba(148, 163, 184, 0.34);
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent-primary: #6366f1;
+  --accent-primary-hover: #818cf8;
+  --accent-text: #a5b4fc;
+  --accent-bg: rgba(99, 102, 241, 0.16);
+  --accent-border: rgba(129, 140, 248, 0.38);
+  --success-text: #34d399;
+  --success-bg: rgba(16, 185, 129, 0.14);
+  --success-border: rgba(52, 211, 153, 0.35);
+  --warning-text: #fbbf24;
+  --warning-bg: rgba(245, 158, 11, 0.14);
+  --warning-border: rgba(251, 191, 36, 0.35);
+  --danger-text: #fb7185;
+  --danger-bg: rgba(244, 63, 94, 0.14);
+  --danger-border: rgba(251, 113, 133, 0.38);
+  --info-text: #38bdf8;
+  --info-bg: rgba(14, 165, 233, 0.14);
+  --info-border: rgba(56, 189, 248, 0.35);
+  --neutral-text: #cbd5e1;
+  --neutral-bg: rgba(148, 163, 184, 0.14);
+  --neutral-border: rgba(148, 163, 184, 0.32);
+  --shadow-card: 0 1px 2px rgba(2, 6, 23, 0.45), 0 8px 24px -12px rgba(2, 6, 23, 0.55);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg-canvas: #eef2f7;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f8fafc;
+  --bg-input: #ffffff;
+  --bg-hover: rgba(15, 23, 42, 0.06);
+  --bg-active: rgba(67, 56, 202, 0.12);
+  --border-subtle: #cbd5e1;
+  --border-strong: #64748b;
+  --text-primary: #090d16;
+  --text-secondary: #1e293b;
+  --text-muted: #475569;
+  --accent-primary: #4338ca;
+  --accent-primary-hover: #3730a3;
+  --accent-text: #3730a3;
+  --accent-bg: #eef2ff;
+  --accent-border: #818cf8;
+  --success-text: #065f46;
+  --success-bg: #ecfdf5;
+  --success-border: #34d399;
+  --warning-text: #92400e;
+  --warning-bg: #fffbeb;
+  --warning-border: #f59e0b;
+  --danger-text: #9f1239;
+  --danger-bg: #fff1f2;
+  --danger-border: #fb7185;
+  --info-text: #075985;
+  --info-bg: #f0f9ff;
+  --info-border: #38bdf8;
+  --neutral-text: #334155;
+  --neutral-bg: #f1f5f9;
+  --neutral-border: #94a3b8;
+  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.08), 0 6px 18px -12px rgba(15, 23, 42, 0.16);
+}
+
+@layer base {
+  html {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  code,
+  pre,
+  kbd,
+  .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--text-muted);
+    opacity: 0.9;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.workspace-surface {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+.workspace-elevated {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.workspace-backdrop {
+  background-image:
+    radial-gradient(60rem 28rem at 18% -8%, rgba(99, 102, 241, 0.11), transparent 65%),
+    radial-gradient(48rem 24rem at 88% -6%, rgba(56, 189, 248, 0.08), transparent 60%);
+}
+
+[data-theme="light"] .workspace-backdrop {
+  background-image: none;
+}
+
+.text-accent {
+  color: var(--accent-text);
+}
+.text-success {
+  color: var(--success-text);
+}
+.text-warning {
+  color: var(--warning-text);
+}
+.text-danger {
+  color: var(--danger-text);
+}
+.text-info {
+  color: var(--info-text);
+}
+
+.badge-accent {
+  color: var(--accent-text);
+  background-color: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+}
+.badge-success {
+  color: var(--success-text);
+  background-color: var(--success-bg);
+  border: 1px solid var(--success-border);
+}
+.badge-warning {
+  color: var(--warning-text);
+  background-color: var(--warning-bg);
+  border: 1px solid var(--warning-border);
+}
+.badge-danger {
+  color: var(--danger-text);
+  background-color: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+}
+.badge-info {
+  color: var(--info-text);
+  background-color: var(--info-bg);
+  border: 1px solid var(--info-border);
+}
+.badge-neutral {
+  color: var(--neutral-text);
+  background-color: var(--neutral-bg);
+  border: 1px solid var(--neutral-border);
+}
+
+.btn-primary {
+  background-color: var(--accent-primary);
+  color: #ffffff;
+  font-weight: 600;
+  transition: background-color 150ms ease, opacity 150ms ease;
+}
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-primary-hover);
+}
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  font-weight: 500;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+.btn-secondary:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  background-color: var(--bg-hover);
+}
+.btn-secondary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.55);
+}
+
+@media print {
+  aside,
+  header,
+  .no-print {
+    display: none !important;
+  }
+
+  body,
+  [data-theme] {
+    background: #ffffff !important;
+    color: #090d16 !important;
+  }
+
+  .workspace-surface,
+  .workspace-elevated {
+    box-shadow: none !important;
+    border-color: #cbd5e1 !important;
+  }
+}

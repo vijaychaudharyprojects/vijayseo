@@ -1,0 +1,14 @@
+---
+import DashboardLayout from '../layouts/DashboardLayout.astro';
+import { BacklinkCheckerView } from '../components/tools/BacklinkCheckerView';
+
+export const prerender = false;
+const q = Astro.url.searchParams.get('q') ?? '';
+---
+
+<DashboardLayout
+  title="Backlink Checker"
+  description="Inspect referring domains, anchor text, follow/nofollow ratios, and link datasets from providers or CSV imports."
+>
+  <BacklinkCheckerView client:load initialQuery={q} />
+</DashboardLayout>

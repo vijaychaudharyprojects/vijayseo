@@ -1,0 +1,13 @@
+---
+import DashboardLayout from '../layouts/DashboardLayout.astro';
+import { ProjectsView } from '../components/tools/ProjectsView';
+
+export const prerender = false;
+---
+
+<DashboardLayout
+  title="Saved Projects"
+  description="Organize researched domains, saved keyword lists, and historical snapshots persisted in Cloudflare D1."
+>
+  <ProjectsView client:load />
+</DashboardLayout>

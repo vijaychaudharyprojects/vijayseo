@@ -1,0 +1,20 @@
+---
+import DashboardLayout from '../layouts/DashboardLayout.astro';
+import { KeywordResearchView } from '../components/tools/KeywordResearchView';
+
+export const prerender = false;
+const q = Astro.url.searchParams.get('q') ?? '';
+const country = Astro.url.searchParams.get('country') ?? 'IN';
+---
+
+<DashboardLayout
+  title="High CPC Finder"
+  description="Surface commercial-intent & high-CPC niches for SaaS, finance, insurance, education, and B2B monetization."
+>
+  <KeywordResearchView
+    client:load
+    initialQuery={q}
+    initialCountry={country}
+    presetMode="high-cpc"
+  />
+</DashboardLayout>

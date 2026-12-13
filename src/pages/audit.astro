@@ -1,0 +1,14 @@
+---
+import DashboardLayout from '../layouts/DashboardLayout.astro';
+import { SiteAuditView } from '../components/tools/SiteAuditView';
+
+export const prerender = false;
+const q = Astro.url.searchParams.get('q') ?? '';
+---
+
+<DashboardLayout
+  title="SEO Site Audit"
+  description="Polite, robots-respecting crawl checking technical indexability, on-page structure, broken links, and Core Web Vitals."
+>
+  <SiteAuditView client:load initialQuery={q} />
+</DashboardLayout>

@@ -1,0 +1,13 @@
+---
+import DashboardLayout from '../layouts/DashboardLayout.astro';
+import { BulkToolsView } from '../components/tools/BulkToolsView';
+
+export const prerender = false;
+---
+
+<DashboardLayout
+  title="Bulk Tools"
+  description="Batch-run domain age, HTTP status, redirects, tech detection, titles, meta descriptions, and broken link checks."
+>
+  <BulkToolsView client:load />
+</DashboardLayout>

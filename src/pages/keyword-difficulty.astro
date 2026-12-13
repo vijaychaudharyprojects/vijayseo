@@ -1,0 +1,20 @@
+---
+import DashboardLayout from '../layouts/DashboardLayout.astro';
+import { KeywordResearchView } from '../components/tools/KeywordResearchView';
+
+export const prerender = false;
+const q = Astro.url.searchParams.get('q') ?? '';
+const country = Astro.url.searchParams.get('country') ?? 'IN';
+---
+
+<DashboardLayout
+  title="Keyword Difficulty Finder"
+  description="Find low-competition keywords with beatable SERP competition, intent alignment, and content gap signals."
+>
+  <KeywordResearchView
+    client:load
+    initialQuery={q}
+    initialCountry={country}
+    presetMode="difficulty"
+  />
+</DashboardLayout>

@@ -1,0 +1,15 @@
+---
+import DashboardLayout from '../layouts/DashboardLayout.astro';
+import { CompetitorView } from '../components/tools/CompetitorView';
+
+export const prerender = false;
+const my = Astro.url.searchParams.get('my') ?? '';
+const comp = Astro.url.searchParams.get('comp') ?? '';
+---
+
+<DashboardLayout
+  title="Competitor Analysis"
+  description="Compare your site against competitors across age, tech stack, SEO health, backlinks, and traffic intelligence."
+>
+  <CompetitorView client:load initialMy={my} initialComp={comp} />
+</DashboardLayout>

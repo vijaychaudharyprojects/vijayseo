@@ -1,0 +1,19 @@
+# Copy to .dev.vars for local Cloudflare Workers development (never commit .dev.vars)
+# All credentials below are optional. Free public tools (RDAP, DNS, HTTP, Tech Detection) work without keys.
+
+# Phase 6+ Access Protection (recommended before deploying publicly)
+# APP_ACCESS_PIN=change-me-to-a-strong-passphrase
+# SESSION_SIGNING_SECRET=change-me-to-a-random-64-char-hex-string
+
+# Phase 5: Google PageSpeed Insights (optional key increases rate limits)
+# PAGESPEED_API_KEY=
+
+# Phase 4-6: Google Search Console OAuth (first-party owned websites only)
+# GSC_CLIENT_ID=
+# GSC_CLIENT_SECRET=
+
+# Phase 3+: Optional Keyword / SERP / Traffic / Backlink Provider Credentials
+# KEYWORD_PROVIDER_API_KEY=
+# SERP_API_KEY=
+# TRAFFIC_API_KEY=
+# BACKLINK_API_KEY=

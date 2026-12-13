@@ -1,0 +1,16 @@
+---
+import DashboardLayout from '../layouts/DashboardLayout.astro';
+import { OverviewDashboard } from '../components/dashboard/OverviewDashboard';
+import { getDashboardSummary } from '../lib/providers/status';
+
+export const prerender = false;
+
+const initialSummary = await getDashboardSummary();
+---
+
+<DashboardLayout
+  title="Overview"
+  description="Centralized SEO workspace — quick research, real runtime status, and modular tool navigation."
+>
+  <OverviewDashboard client:load initialSummary={initialSummary} />
+</DashboardLayout>

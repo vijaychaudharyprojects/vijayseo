@@ -1,0 +1,14 @@
+---
+import DashboardLayout from '../layouts/DashboardLayout.astro';
+import { SerpAnalyzerView } from '../components/tools/SerpAnalyzerView';
+
+export const prerender = false;
+const q = Astro.url.searchParams.get('q') ?? '';
+---
+
+<DashboardLayout
+  title="SERP Analyzer"
+  description="Evaluate ranking URLs, page types, search intent, SERP features, and People Also Ask via SERP APIs or manual import."
+>
+  <SerpAnalyzerView client:load initialQuery={q} />
+</DashboardLayout>

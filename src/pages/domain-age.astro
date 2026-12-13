@@ -1,0 +1,14 @@
+---
+import DashboardLayout from '../layouts/DashboardLayout.astro';
+import { DomainAgeView } from '../components/tools/DomainAgeView';
+
+export const prerender = false;
+const q = Astro.url.searchParams.get('q') ?? '';
+---
+
+<DashboardLayout
+  title="Domain Age Checker"
+  description="Check exact domain registration age (years, months, days), expiry, registrar, and nameservers via RDAP."
+>
+  <DomainAgeView client:load initialQuery={q} />
+</DashboardLayout>
