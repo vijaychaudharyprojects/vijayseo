@@ -11,6 +11,7 @@ import {
   calculateOpportunityScore,
   classifyKeywordIntent,
   estimatePreliminaryDifficulty,
+  matchMonetizationNiche,
 } from '../../../lib/seo/scoring';
 import { safeFetchWithRedirects } from '../../../lib/security/safe-fetch';
 import { extractDomainOnly, sanitizeAndValidateUrl } from '../../../lib/security/url-guard';
@@ -28,6 +29,8 @@ const BulkRequestSchema = z.object({
     'keywords',
   ]),
   items: z.array(z.string().trim().min(1)).min(1).max(25),
+  country: z.string().trim().min(2).max(4).optional(),
+  currency: z.string().trim().min(3).max(5).optional(),
 });
 
 export interface BulkRowResult {
@@ -57,7 +60,7 @@ export const POST: APIRoute = async ({ request }) => {
     );
   }
 
-  const { tool, items } = parsed.data;
+  const { tool, items, country = 'IN', currency = 'INR' } = parsed.data;
   const results: BulkRowResult[] = new Array(items.length);
   const concurrency = 3;
   let index = 0;
@@ -65,12 +68,14 @@ export const POST: APIRoute = async ({ request }) => {
   async function processOne(raw: string): Promise<BulkRowResult> {
     if (tool === 'keywords') {
       const { intent, category, commercialIntentScore } = classifyKeywordIntent(raw);
-      const diff = estimatePreliminaryDifficulty(raw);
+      const diff = estimatePreliminaryDifficulty(raw, null, { countryCode: country });
+      const niche = matchMonetizationNiche(raw, currency, country);
       const opp = calculateOpportunityScore({
         keyword: raw,
         searchVolume: null,
-        cpc: null,
-        currency: 'INR',
+        cpc: niche.indicativeCpc,
+        currency,
+        countryCode: country,
         seoDifficulty: diff.difficulty,
         isDifficultyPreliminary: diff.isPreliminary,
         commercialIntentScore,
@@ -79,12 +84,14 @@ export const POST: APIRoute = async ({ request }) => {
       return {
         input: raw,
         ok: true,
-        summary: `Opp ${opp.total}/100 · ${intent} · KD ${diff.difficulty} (Preliminary)`,
+        summary: `Opp ${opp.total}/100 · ${intent} · KD ${diff.difficulty} · Est. ${currency} ${niche.indicativeCpc}`,
         details: {
           intent,
           category,
           wordCount: raw.split(/\s+/).length,
           seoDifficulty: diff.difficulty,
+          estCpc: niche.indicativeCpc !== null ? `${currency} ${niche.indicativeCpc}` : null,
+          rpmTier: niche.rpmTier,
           commercialIntent: commercialIntentScore,
           opportunityScore: opp.total,
         },

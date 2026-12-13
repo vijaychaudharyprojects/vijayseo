@@ -109,7 +109,7 @@ export const NAV_TOOLS: NavToolItem[] = [
     group: 'keywords',
     icon: 'Search',
     description:
-      'Discover long-tail, question, comparison, and commercial keywords with explainable 0–100 Opportunity Scores.',
+      'Discover 200+ multilingual keywords across 22+ countries with Est. Demand Tiers, localized CPC, KD breakdown, Use/Tool intent, and Tool Website blueprints.',
     phase: 3,
     status: 'operational',
     inputPlaceholder: 'best crm software india',
@@ -124,7 +124,7 @@ export const NAV_TOOLS: NavToolItem[] = [
     group: 'keywords',
     icon: 'Target',
     description:
-      'Find low-competition keywords with beatable SERP competition, intent alignment, and content gap signals.',
+      'Analyze country-specific Keyword Difficulty factors, run Live SERP KD checks, and find low-competition opportunities.',
     phase: 3,
     status: 'operational',
     inputPlaceholder: 'cloud accounting for small business',
@@ -139,7 +139,7 @@ export const NAV_TOOLS: NavToolItem[] = [
     group: 'keywords',
     icon: 'IndianRupee',
     description:
-      'Surface commercial-intent & high-CPC niches for SaaS, finance, insurance, education, and B2B monetization.',
+      'Surface localized CPC benchmarks & AdSense RPM tiers across 16+ verticals (including online tools, SaaS, finance, insurance) in 22+ markets.',
     phase: 3,
     status: 'operational',
     inputPlaceholder: 'term life insurance calculator',

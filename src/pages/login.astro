@@ -16,7 +16,8 @@ const nextPath = Astro.url.searchParams.get('next') ?? '/';
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Unlock Workspace — VijaySEO</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/webp" href="/favicon.webp" />
+    <link rel="apple-touch-icon" href="/logo-icon.webp" />
     <script is:inline>
       (function () {
         try {
@@ -30,6 +31,17 @@ const nextPath = Astro.url.searchParams.get('next') ?? '/';
   </head>
   <body class="flex min-h-screen items-center justify-center p-4">
     <main class="workspace-surface w-full max-w-md rounded-2xl p-6 sm:p-8">
+      <div class="mb-5 flex justify-start">
+        <div class="overflow-hidden rounded-xl border border-indigo-500/25 bg-[#050b1f] shadow-sm">
+          <img
+            src="/logo.webp"
+            alt="VijaySEO — Research, Analyze, Grow"
+            width="944"
+            height="332"
+            class="h-auto w-full max-w-[260px] object-contain"
+          />
+        </div>
+      </div>
       <h1 class="text-xl font-semibold text-[var(--text-primary)]">
         VijaySEO Workspace Access
       </h1>

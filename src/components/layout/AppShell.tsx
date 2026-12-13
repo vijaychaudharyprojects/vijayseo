@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState, type ReactNode, type SubmitEvent } from '
 import {
   ChevronDown,
   ChevronRight,
-  Compass,
   Menu,
   Moon,
   PanelLeftClose,
@@ -178,27 +177,33 @@ export function AppShell({
   const renderNavContent = (isMobile: boolean) => (
     <div className="flex h-full flex-col">
       {/* Brand header */}
-      <div className="flex h-15 items-center justify-between border-b border-[var(--border-subtle)] px-3.5">
+      <div
+        className={`flex h-16 items-center justify-between border-b border-[var(--border-subtle)] ${
+          sidebarCollapsed && !isMobile ? 'gap-1 px-1.5' : 'gap-2 px-3.5'
+        }`}
+      >
         <a
           href="/"
-          className="flex items-center gap-2.5 overflow-hidden focus:outline-none"
+          aria-label="VijaySEO Home"
+          className="flex min-w-0 items-center overflow-hidden rounded-lg focus:outline-none"
         >
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 to-sky-500 text-white shadow-sm">
-            <Compass className="h-4.5 w-4.5" />
-          </div>
-          {(!sidebarCollapsed || isMobile) && (
-            <div className="min-w-0">
-              <div className="flex items-center gap-1.5">
-                <span className="truncate text-sm font-semibold tracking-tight text-[var(--text-primary)]">
-                  VijaySEO
-                </span>
-                <span className="rounded px-1.5 py-0.5 text-[10px] font-semibold badge-accent">
-                  PRO
-                </span>
-              </div>
-              <p className="truncate text-[11px] text-[var(--text-muted)]">
-                SEO Intelligence Suite
-              </p>
+          {sidebarCollapsed && !isMobile ? (
+            <img
+              src="/logo-icon.webp"
+              alt="VijaySEO"
+              width={32}
+              height={32}
+              className="h-8 w-8 shrink-0 object-contain"
+            />
+          ) : (
+            <div className="flex items-center overflow-hidden rounded-lg border border-indigo-500/25 bg-[#050b1f] shadow-sm">
+              <img
+                src="/logo.webp"
+                alt="VijaySEO — Research, Analyze, Grow"
+                width={944}
+                height={332}
+                className="h-[50px] w-auto max-w-[178px] object-contain"
+              />
             </div>
           )}
         </a>
@@ -208,7 +213,7 @@ export function AppShell({
             type="button"
             onClick={() => setMobileMenuOpen(false)}
             aria-label="Close navigation menu"
-            className="flex h-9 w-9 items-center justify-center rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
           >
             <X className="h-5 w-5" />
           </button>
@@ -218,7 +223,9 @@ export function AppShell({
             onClick={toggleSidebarCollapsed}
             aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             title={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-            className="hidden h-8 w-8 items-center justify-center rounded-lg text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] lg:flex"
+            className={`hidden shrink-0 items-center justify-center rounded-lg text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] lg:flex ${
+              sidebarCollapsed ? 'h-7 w-6' : 'h-8 w-8'
+            }`}
           >
             {sidebarCollapsed ? (
               <PanelLeftOpen className="h-4 w-4" />
@@ -368,7 +375,7 @@ export function AppShell({
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Top Utility Navigation */}
-        <header className="sticky top-0 z-30 flex h-15 items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/90 px-3.5 backdrop-blur-md sm:px-6">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/90 px-3.5 backdrop-blur-md sm:px-6">
           <div className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3">
             <button
               type="button"
@@ -421,7 +428,7 @@ export function AppShell({
               </button>
 
               {marketMenuOpen && (
-                <div className="absolute right-0 mt-1.5 w-52 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1.5 shadow-xl">
+                <div className="absolute right-0 mt-1.5 max-h-80 w-60 overflow-y-auto rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1.5 shadow-xl">
                   <div className="px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                     Default Market
                   </div>

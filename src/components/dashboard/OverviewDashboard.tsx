@@ -112,6 +112,53 @@ export function OverviewDashboard({
 
   useEffect(() => {
     void refreshSummary();
+    try {
+      const stored = localStorage.getItem('vijayseo:preferences');
+      if (stored) {
+        const parsed = JSON.parse(stored) as {
+          countryCode?: string;
+          countryName?: string;
+          currency?: string;
+          searchEngine?: string;
+        };
+        if (parsed.countryCode && parsed.currency) {
+          setSummary((prev) => ({
+            ...prev,
+            defaults: {
+              ...prev.defaults,
+              countryCode: parsed.countryCode ?? prev.defaults.countryCode,
+              countryName: parsed.countryName ?? prev.defaults.countryName,
+              currency: parsed.currency ?? prev.defaults.currency,
+              searchEngine: parsed.searchEngine ?? prev.defaults.searchEngine,
+            },
+          }));
+        }
+      }
+    } catch {
+      // Ignore storage errors
+    }
+
+    const onPrefChange = (ev: Event) => {
+      const detail = (ev as CustomEvent<{
+        countryCode?: string;
+        countryName?: string;
+        currency?: string;
+        searchEngine?: string;
+      }>).detail;
+      if (!detail?.countryCode) return;
+      setSummary((prev) => ({
+        ...prev,
+        defaults: {
+          ...prev.defaults,
+          countryCode: detail.countryCode ?? prev.defaults.countryCode,
+          countryName: detail.countryName ?? prev.defaults.countryName,
+          currency: detail.currency ?? prev.defaults.currency,
+          searchEngine: detail.searchEngine ?? prev.defaults.searchEngine,
+        },
+      }));
+    };
+    window.addEventListener('vijayseo:preferences', onPrefChange);
+    return () => window.removeEventListener('vijayseo:preferences', onPrefChange);
   }, []);
 
   const handleQuickLaunch = async (event: SubmitEvent<HTMLFormElement>) => {
@@ -160,7 +207,11 @@ export function OverviewDashboard({
           ? payload.normalized?.url ?? trimmed
           : payload.normalized?.keyword ?? trimmed;
 
-      window.location.href = `${activeQuickMode.href}?q=${encodeURIComponent(targetParam)}`;
+      const countryParam =
+        activeQuickMode.validationMode === 'keyword'
+          ? `&country=${encodeURIComponent(summary.defaults.countryCode)}`
+          : '';
+      window.location.href = `${activeQuickMode.href}?q=${encodeURIComponent(targetParam)}${countryParam}`;
     } catch {
       setValidationError('Unable to reach validation endpoint.');
       setSubmitting(false);

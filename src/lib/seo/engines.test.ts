@@ -10,11 +10,17 @@ import {
   verifySessionToken,
 } from '../security/auth';
 import {
+  MARKET_PRESETS,
+  resolveEffectiveLanguage,
+  resolveMarketPreset,
+} from '../config/defaults';
+import {
   calculateOpportunityScore,
   classifyKeywordIntent,
   estimatePreliminaryDifficulty,
   matchMonetizationNiche,
 } from './scoring';
+import { buildToolWebsiteBlueprint } from './tool-blueprint';
 
 describe('RDAP domain parsing & age calculation', () => {
   it('extracts apex domain for standard and multi-part TLDs', () => {
@@ -155,6 +161,40 @@ describe('Keyword scoring & monetization honesty', () => {
     expect(niche.niche).toBe('Insurance');
     expect(niche.provenanceOrigin).toBe('estimated');
     expect(niche.confidence).toBe('low');
+  });
+
+  it('classifies Use / Tool intent, localized markets, KD factors, and tool blueprints', () => {
+    const toolIntent = classifyKeywordIntent('jpg converter online');
+    expect(toolIntent.intent).toBe('Use / Tool');
+    expect(toolIntent.category).toBe('tool_use');
+
+    const jpToolIntent = classifyKeywordIntent('画像 圧縮 ツール');
+    expect(jpToolIntent.intent).toBe('Use / Tool');
+
+    const deToolIntent = classifyKeywordIntent('pdf kompressor kostenlos');
+    expect(deToolIntent.intent).toBe('Use / Tool');
+
+    const toolDiff = estimatePreliminaryDifficulty('jpg converter', null, { countryCode: 'IN' });
+    expect(toolDiff.isPreliminary).toBe(true);
+    expect(toolDiff.difficulty).toBeGreaterThanOrEqual(65);
+    expect(toolDiff.factors.length).toBeGreaterThanOrEqual(3);
+
+    const toolCpcIn = matchMonetizationNiche('jpg converter', 'INR', 'IN');
+    expect(toolCpcIn.niche).toBe('Online Utilities & Converters');
+    expect(toolCpcIn.indicativeCpc).not.toBeNull();
+
+    const toolCpcJp = matchMonetizationNiche('jpg converter', 'JPY', 'JP');
+    expect(toolCpcJp.indicativeCpc).toBeGreaterThan(20);
+
+    expect(MARKET_PRESETS.some((m) => m.countryCode === 'JP')).toBe(true);
+    expect(resolveMarketPreset('JP').currency).toBe('JPY');
+    expect(resolveEffectiveLanguage('JP', 'auto')).toBe('ja');
+    expect(resolveEffectiveLanguage('DE', 'en')).toBe('en');
+
+    const blueprint = buildToolWebsiteBlueprint('jpg to webp converter', toolCpcIn.niche, 'Use / Tool');
+    expect(blueprint.suggestedSlug).toBe('/jpg-to-webp-converter');
+    expect(blueprint.coreFeatures.length).toBeGreaterThanOrEqual(3);
+    expect(blueprint.seoStructure.length).toBeGreaterThanOrEqual(3);
   });
 });
 

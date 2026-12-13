@@ -40,6 +40,7 @@ export function SettingsView({
   const [editingProviderId, setEditingProviderId] = useState<string | null>(null);
   const [apiKeyInput, setApiKeyInput] = useState('');
   const [endpointInput, setEndpointInput] = useState('');
+  const [clientSecretInput, setClientSecretInput] = useState('');
   const [pinInput, setPinInput] = useState('');
   const [authEnabled, setAuthEnabled] = useState(initialSummary.bindings.authProtected);
   const [savedNotice, setSavedNotice] = useState<string | null>(null);
@@ -161,6 +162,10 @@ export function SettingsView({
   const handleSaveProvider = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!editingProviderId) return;
+    const extra =
+      editingProviderId === 'search-console' && clientSecretInput.trim()
+        ? { clientSecret: clientSecretInput.trim() }
+        : undefined;
     const res = await fetch('/api/settings', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -169,6 +174,7 @@ export function SettingsView({
         providerId: editingProviderId,
         apiKey: apiKeyInput.trim() || undefined,
         endpointUrl: endpointInput.trim() || undefined,
+        extra,
       }),
     });
     if (!res.ok) {
@@ -178,6 +184,7 @@ export function SettingsView({
     setEditingProviderId(null);
     setApiKeyInput('');
     setEndpointInput('');
+    setClientSecretInput('');
     await loadSettingsState();
     flashNotice('Provider credential saved securely in D1.');
   };
@@ -524,6 +531,7 @@ export function SettingsView({
                             onClick={() => {
                               setEditingProviderId(provider.id);
                               setApiKeyInput('');
+                              setClientSecretInput('');
                               setEndpointInput(stored?.endpointUrl ?? '');
                             }}
                             className="btn-secondary rounded-lg px-2.5 py-1 text-[11px]"
@@ -579,16 +587,36 @@ export function SettingsView({
                 type="password"
                 value={apiKeyInput}
                 onChange={(e) => setApiKeyInput(e.target.value)}
-                placeholder="Paste API Key / Client ID..."
+                placeholder={
+                  editingProviderId === 'search-console'
+                    ? 'Paste Google OAuth Client ID...'
+                    : 'Paste API Key / Bearer Token...'
+                }
                 className="h-10 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-input)] px-3 text-xs text-[var(--text-primary)]"
               />
-              <input
-                type="url"
-                value={endpointInput}
-                onChange={(e) => setEndpointInput(e.target.value)}
-                placeholder="Optional Provider Endpoint URL (e.g. https://google.serper.dev/search)"
-                className="h-10 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-input)] px-3 text-xs text-[var(--text-primary)]"
-              />
+              {editingProviderId === 'search-console' ? (
+                <input
+                  type="password"
+                  value={clientSecretInput}
+                  onChange={(e) => setClientSecretInput(e.target.value)}
+                  placeholder="Paste Google OAuth Client Secret..."
+                  className="h-10 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-input)] px-3 text-xs text-[var(--text-primary)]"
+                />
+              ) : (
+                <input
+                  type="url"
+                  value={endpointInput}
+                  onChange={(e) => setEndpointInput(e.target.value)}
+                  placeholder={
+                    editingProviderId === 'serp-api'
+                      ? 'Endpoint URL (e.g. https://google.serper.dev/search)'
+                      : editingProviderId === 'google-ads'
+                        ? 'Keyword Volume REST Endpoint URL (returns { results: [{ keyword, searchVolume, cpc }] })'
+                        : 'Optional Provider Endpoint URL...'
+                  }
+                  className="h-10 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-input)] px-3 text-xs text-[var(--text-primary)]"
+                />
+              )}
             </div>
             <button type="submit" className="btn-primary h-9 rounded-lg px-4 text-xs">
               Save Server Credential

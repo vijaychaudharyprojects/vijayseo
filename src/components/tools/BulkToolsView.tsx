@@ -1,5 +1,6 @@
 import { useState, type ChangeEvent, type SubmitEvent } from 'react';
 import { CheckCircle2, Layers, Loader2, Upload, XCircle } from 'lucide-react';
+import { MARKET_PRESETS, resolveMarketPreset } from '../../lib/config/defaults';
 import type { BulkRowResult } from '../../pages/api/tools/bulk';
 import { ExportActions } from '../ui/ExportActions';
 
@@ -52,6 +53,7 @@ const BULK_TOOLS: { id: BulkToolId; label: string; placeholder: string }[] = [
 
 export function BulkToolsView() {
   const [selectedTool, setSelectedTool] = useState<BulkToolId>('domain_age');
+  const [marketCountry, setMarketCountry] = useState('IN');
   const [inputText, setInputText] = useState('');
   const [loading, setLoading] = useState(false);
   const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
@@ -95,10 +97,16 @@ export function BulkToolsView() {
     try {
       for (let i = 0; i < items.length; i += chunkSize) {
         const chunk = items.slice(i, i + chunkSize);
+        const market = resolveMarketPreset(marketCountry);
         const res = await fetch('/api/tools/bulk', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ tool: selectedTool, items: chunk }),
+          body: JSON.stringify({
+            tool: selectedTool,
+            items: chunk,
+            country: market.countryCode,
+            currency: market.currency,
+          }),
         });
         const data = (await res.json()) as {
           results?: BulkRowResult[];
@@ -194,6 +202,21 @@ export function BulkToolsView() {
               {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Layers className="h-4 w-4" />}
               <span>{loading ? 'Processing Batch...' : `Run ${activeSpec.label}`}</span>
             </button>
+
+            {selectedTool === 'keywords' && (
+              <select
+                value={marketCountry}
+                onChange={(e) => setMarketCountry(e.target.value)}
+                aria-label="Bulk keyword target market"
+                className="h-10 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-input)] px-3 text-xs text-[var(--text-primary)]"
+              >
+                {MARKET_PRESETS.map((m) => (
+                  <option key={m.countryCode} value={m.countryCode}>
+                    {m.countryName} ({m.countryCode} · {m.currency})
+                  </option>
+                ))}
+              </select>
+            )}
 
             {progress && (
               <span className="font-mono text-xs text-[var(--text-secondary)]">

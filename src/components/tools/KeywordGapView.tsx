@@ -1,5 +1,5 @@
-import { useState, type SubmitEvent } from 'react';
-import { GitCompareArrows, Info, Loader2 } from 'lucide-react';
+import { useState, type ChangeEvent, type SubmitEvent } from 'react';
+import { GitCompareArrows, Info, Loader2, Upload } from 'lucide-react';
 import type { GapKeywordEntry } from '../../pages/api/tools/keyword-gap';
 import { ExportActions } from '../ui/ExportActions';
 import { ProvenanceBadge } from '../ui/ProvenanceBadge';
@@ -105,9 +105,32 @@ export function KeywordGapView() {
 
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
             <div>
-              <label className="block text-xs font-medium text-[var(--text-secondary)]">
-                Optional: Paste Your Ranked Queries (GSC / CSV, 1 per line)
-              </label>
+              <div className="flex items-center justify-between gap-2">
+                <label className="block text-xs font-medium text-[var(--text-secondary)]">
+                  Optional: Your Ranked Queries (GSC / CSV, 1 per line)
+                </label>
+                <label className="btn-secondary inline-flex h-7 cursor-pointer items-center gap-1 rounded-md px-2 text-[11px]">
+                  <Upload className="h-3 w-3" />
+                  <span>CSV</span>
+                  <input
+                    type="file"
+                    accept=".csv,.tsv,.txt"
+                    onChange={(e: ChangeEvent<HTMLInputElement>) => {
+                      const f = e.target.files?.[0];
+                      if (!f) return;
+                      void f.text().then((txt) => {
+                        const rows = txt
+                          .split(/\r?\n/)
+                          .slice(1, 500)
+                          .map((l) => l.split(',')[0]?.replace(/^["']|["']$/g, '').trim())
+                          .filter(Boolean);
+                        setMyKeywordsText(rows.join('\n'));
+                      });
+                    }}
+                    className="sr-only"
+                  />
+                </label>
+              </div>
               <textarea
                 rows={4}
                 value={myKeywordsText}
@@ -117,9 +140,32 @@ export function KeywordGapView() {
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[var(--text-secondary)]">
-                Optional: Paste Competitor Queries (CSV / list, 1 per line)
-              </label>
+              <div className="flex items-center justify-between gap-2">
+                <label className="block text-xs font-medium text-[var(--text-secondary)]">
+                  Optional: Competitor Queries (CSV / list, 1 per line)
+                </label>
+                <label className="btn-secondary inline-flex h-7 cursor-pointer items-center gap-1 rounded-md px-2 text-[11px]">
+                  <Upload className="h-3 w-3" />
+                  <span>CSV</span>
+                  <input
+                    type="file"
+                    accept=".csv,.tsv,.txt"
+                    onChange={(e: ChangeEvent<HTMLInputElement>) => {
+                      const f = e.target.files?.[0];
+                      if (!f) return;
+                      void f.text().then((txt) => {
+                        const rows = txt
+                          .split(/\r?\n/)
+                          .slice(1, 500)
+                          .map((l) => l.split(',')[0]?.replace(/^["']|["']$/g, '').trim())
+                          .filter(Boolean);
+                        setCompKeywordsText(rows.join('\n'));
+                      });
+                    }}
+                    className="sr-only"
+                  />
+                </label>
+              </div>
               <textarea
                 rows={4}
                 value={compKeywordsText}

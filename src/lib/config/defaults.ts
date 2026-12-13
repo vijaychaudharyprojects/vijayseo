@@ -14,7 +14,43 @@ export interface MarketPreset {
   currency: string;
   currencySymbol: string;
   searchEngine: string;
+  defaultLang: string;
+  bingMkt: string;
+  ddgRegion: string;
+  /** Approximate exchange rate from 1 USD into local currency for indicative CPC estimates */
+  fxFromUsd: number;
+  /** Ad auction purchasing-power multiplier relative to US = 1.0 */
+  cpcTierMultiplier: number;
+  /** Relative search population demand factor (used only in qualitative demand tier notes) */
+  marketScale: 'mega' | 'large' | 'medium';
 }
+
+export interface LanguageOption {
+  code: string;
+  label: string;
+  nativeName: string;
+}
+
+export const LANGUAGE_OPTIONS: LanguageOption[] = [
+  { code: 'auto', label: 'Auto (Country Default)', nativeName: 'Auto' },
+  { code: 'en', label: 'English', nativeName: 'English' },
+  { code: 'hi', label: 'Hindi', nativeName: 'हिन्दी' },
+  { code: 'ja', label: 'Japanese', nativeName: '日本語' },
+  { code: 'de', label: 'German', nativeName: 'Deutsch' },
+  { code: 'fr', label: 'French', nativeName: 'Français' },
+  { code: 'es', label: 'Spanish', nativeName: 'Español' },
+  { code: 'pt', label: 'Portuguese', nativeName: 'Português' },
+  { code: 'ar', label: 'Arabic', nativeName: 'العربية' },
+  { code: 'ko', label: 'Korean', nativeName: '한국어' },
+  { code: 'id', label: 'Indonesian', nativeName: 'Bahasa Indonesia' },
+  { code: 'it', label: 'Italian', nativeName: 'Italiano' },
+  { code: 'nl', label: 'Dutch', nativeName: 'Nederlands' },
+  { code: 'tr', label: 'Turkish', nativeName: 'Türkçe' },
+  { code: 'pl', label: 'Polish', nativeName: 'Polski' },
+  { code: 'vi', label: 'Vietnamese', nativeName: 'Tiếng Việt' },
+  { code: 'th', label: 'Thai', nativeName: 'ไทย' },
+  { code: 'ru', label: 'Russian', nativeName: 'Русский' },
+];
 
 export const MARKET_PRESETS: MarketPreset[] = [
   {
@@ -23,6 +59,12 @@ export const MARKET_PRESETS: MarketPreset[] = [
     currency: 'INR',
     currencySymbol: '₹',
     searchEngine: 'google.co.in',
+    defaultLang: 'en',
+    bingMkt: 'en-IN',
+    ddgRegion: 'in-en',
+    fxFromUsd: 85,
+    cpcTierMultiplier: 0.18,
+    marketScale: 'mega',
   },
   {
     countryCode: 'US',
@@ -30,6 +72,12 @@ export const MARKET_PRESETS: MarketPreset[] = [
     currency: 'USD',
     currencySymbol: '$',
     searchEngine: 'google.com',
+    defaultLang: 'en',
+    bingMkt: 'en-US',
+    ddgRegion: 'us-en',
+    fxFromUsd: 1,
+    cpcTierMultiplier: 1.0,
+    marketScale: 'mega',
   },
   {
     countryCode: 'GB',
@@ -37,6 +85,12 @@ export const MARKET_PRESETS: MarketPreset[] = [
     currency: 'GBP',
     currencySymbol: '£',
     searchEngine: 'google.co.uk',
+    defaultLang: 'en',
+    bingMkt: 'en-GB',
+    ddgRegion: 'uk-en',
+    fxFromUsd: 0.79,
+    cpcTierMultiplier: 0.82,
+    marketScale: 'large',
   },
   {
     countryCode: 'CA',
@@ -44,6 +98,12 @@ export const MARKET_PRESETS: MarketPreset[] = [
     currency: 'CAD',
     currencySymbol: 'CA$',
     searchEngine: 'google.ca',
+    defaultLang: 'en',
+    bingMkt: 'en-CA',
+    ddgRegion: 'ca-en',
+    fxFromUsd: 1.39,
+    cpcTierMultiplier: 0.78,
+    marketScale: 'large',
   },
   {
     countryCode: 'AU',
@@ -51,6 +111,12 @@ export const MARKET_PRESETS: MarketPreset[] = [
     currency: 'AUD',
     currencySymbol: 'A$',
     searchEngine: 'google.com.au',
+    defaultLang: 'en',
+    bingMkt: 'en-AU',
+    ddgRegion: 'au-en',
+    fxFromUsd: 1.54,
+    cpcTierMultiplier: 0.85,
+    marketScale: 'large',
   },
   {
     countryCode: 'SG',
@@ -58,6 +124,12 @@ export const MARKET_PRESETS: MarketPreset[] = [
     currency: 'SGD',
     currencySymbol: 'S$',
     searchEngine: 'google.com.sg',
+    defaultLang: 'en',
+    bingMkt: 'en-SG',
+    ddgRegion: 'sg-en',
+    fxFromUsd: 1.34,
+    cpcTierMultiplier: 0.72,
+    marketScale: 'medium',
   },
   {
     countryCode: 'DE',
@@ -65,8 +137,225 @@ export const MARKET_PRESETS: MarketPreset[] = [
     currency: 'EUR',
     currencySymbol: '€',
     searchEngine: 'google.de',
+    defaultLang: 'de',
+    bingMkt: 'de-DE',
+    ddgRegion: 'de-de',
+    fxFromUsd: 0.93,
+    cpcTierMultiplier: 0.72,
+    marketScale: 'large',
+  },
+  {
+    countryCode: 'JP',
+    countryName: 'Japan',
+    currency: 'JPY',
+    currencySymbol: '¥',
+    searchEngine: 'google.co.jp',
+    defaultLang: 'ja',
+    bingMkt: 'ja-JP',
+    ddgRegion: 'jp-jp',
+    fxFromUsd: 152,
+    cpcTierMultiplier: 0.65,
+    marketScale: 'mega',
+  },
+  {
+    countryCode: 'FR',
+    countryName: 'France',
+    currency: 'EUR',
+    currencySymbol: '€',
+    searchEngine: 'google.fr',
+    defaultLang: 'fr',
+    bingMkt: 'fr-FR',
+    ddgRegion: 'fr-fr',
+    fxFromUsd: 0.93,
+    cpcTierMultiplier: 0.62,
+    marketScale: 'large',
+  },
+  {
+    countryCode: 'ES',
+    countryName: 'Spain',
+    currency: 'EUR',
+    currencySymbol: '€',
+    searchEngine: 'google.es',
+    defaultLang: 'es',
+    bingMkt: 'es-ES',
+    ddgRegion: 'es-es',
+    fxFromUsd: 0.93,
+    cpcTierMultiplier: 0.45,
+    marketScale: 'large',
+  },
+  {
+    countryCode: 'BR',
+    countryName: 'Brazil',
+    currency: 'BRL',
+    currencySymbol: 'R$',
+    searchEngine: 'google.com.br',
+    defaultLang: 'pt',
+    bingMkt: 'pt-BR',
+    ddgRegion: 'br-pt',
+    fxFromUsd: 5.8,
+    cpcTierMultiplier: 0.24,
+    marketScale: 'mega',
+  },
+  {
+    countryCode: 'AE',
+    countryName: 'United Arab Emirates',
+    currency: 'AED',
+    currencySymbol: 'AED ',
+    searchEngine: 'google.ae',
+    defaultLang: 'en',
+    bingMkt: 'en-AE',
+    ddgRegion: 'xa-ar',
+    fxFromUsd: 3.67,
+    cpcTierMultiplier: 0.68,
+    marketScale: 'medium',
+  },
+  {
+    countryCode: 'SA',
+    countryName: 'Saudi Arabia',
+    currency: 'SAR',
+    currencySymbol: 'SAR ',
+    searchEngine: 'google.com.sa',
+    defaultLang: 'ar',
+    bingMkt: 'ar-SA',
+    ddgRegion: 'xa-ar',
+    fxFromUsd: 3.75,
+    cpcTierMultiplier: 0.48,
+    marketScale: 'large',
+  },
+  {
+    countryCode: 'ID',
+    countryName: 'Indonesia',
+    currency: 'IDR',
+    currencySymbol: 'Rp',
+    searchEngine: 'google.co.id',
+    defaultLang: 'id',
+    bingMkt: 'id-ID',
+    ddgRegion: 'id-id',
+    fxFromUsd: 15800,
+    cpcTierMultiplier: 0.16,
+    marketScale: 'mega',
+  },
+  {
+    countryCode: 'KR',
+    countryName: 'South Korea',
+    currency: 'KRW',
+    currencySymbol: '₩',
+    searchEngine: 'google.co.kr',
+    defaultLang: 'ko',
+    bingMkt: 'ko-KR',
+    ddgRegion: 'kr-kr',
+    fxFromUsd: 1390,
+    cpcTierMultiplier: 0.55,
+    marketScale: 'large',
+  },
+  {
+    countryCode: 'IT',
+    countryName: 'Italy',
+    currency: 'EUR',
+    currencySymbol: '€',
+    searchEngine: 'google.it',
+    defaultLang: 'it',
+    bingMkt: 'it-IT',
+    ddgRegion: 'it-it',
+    fxFromUsd: 0.93,
+    cpcTierMultiplier: 0.48,
+    marketScale: 'large',
+  },
+  {
+    countryCode: 'NL',
+    countryName: 'Netherlands',
+    currency: 'EUR',
+    currencySymbol: '€',
+    searchEngine: 'google.nl',
+    defaultLang: 'nl',
+    bingMkt: 'nl-NL',
+    ddgRegion: 'nl-nl',
+    fxFromUsd: 0.93,
+    cpcTierMultiplier: 0.68,
+    marketScale: 'medium',
+  },
+  {
+    countryCode: 'MX',
+    countryName: 'Mexico',
+    currency: 'MXN',
+    currencySymbol: 'MX$',
+    searchEngine: 'google.com.mx',
+    defaultLang: 'es',
+    bingMkt: 'es-MX',
+    ddgRegion: 'mx-es',
+    fxFromUsd: 20.1,
+    cpcTierMultiplier: 0.22,
+    marketScale: 'large',
+  },
+  {
+    countryCode: 'TR',
+    countryName: 'Turkey',
+    currency: 'TRY',
+    currencySymbol: '₺',
+    searchEngine: 'google.com.tr',
+    defaultLang: 'tr',
+    bingMkt: 'tr-TR',
+    ddgRegion: 'tr-tr',
+    fxFromUsd: 34.5,
+    cpcTierMultiplier: 0.18,
+    marketScale: 'large',
+  },
+  {
+    countryCode: 'PL',
+    countryName: 'Poland',
+    currency: 'PLN',
+    currencySymbol: 'zł ',
+    searchEngine: 'google.pl',
+    defaultLang: 'pl',
+    bingMkt: 'pl-PL',
+    ddgRegion: 'pl-pl',
+    fxFromUsd: 4.05,
+    cpcTierMultiplier: 0.34,
+    marketScale: 'large',
+  },
+  {
+    countryCode: 'VN',
+    countryName: 'Vietnam',
+    currency: 'VND',
+    currencySymbol: '₫',
+    searchEngine: 'google.com.vn',
+    defaultLang: 'vi',
+    bingMkt: 'vi-VN',
+    ddgRegion: 'vn-vi',
+    fxFromUsd: 25400,
+    cpcTierMultiplier: 0.15,
+    marketScale: 'large',
+  },
+  {
+    countryCode: 'TH',
+    countryName: 'Thailand',
+    currency: 'THB',
+    currencySymbol: '฿',
+    searchEngine: 'google.co.th',
+    defaultLang: 'th',
+    bingMkt: 'th-TH',
+    ddgRegion: 'th-th',
+    fxFromUsd: 34.6,
+    cpcTierMultiplier: 0.22,
+    marketScale: 'large',
   },
 ];
+
+export function resolveMarketPreset(countryCode: string): MarketPreset {
+  const upper = countryCode.trim().toUpperCase();
+  return MARKET_PRESETS.find((m) => m.countryCode === upper) ?? MARKET_PRESETS[0];
+}
+
+export function resolveEffectiveLanguage(
+  countryCode: string,
+  requestedLanguage?: string | null,
+): string {
+  const clean = (requestedLanguage ?? '').trim().toLowerCase();
+  if (!clean || clean === 'auto') {
+    return resolveMarketPreset(countryCode).defaultLang;
+  }
+  return clean;
+}
 
 export const PROVIDER_CATALOG: Omit<ProviderDescriptor, 'configured'>[] = [
   {
@@ -123,14 +412,14 @@ export const PROVIDER_CATALOG: Omit<ProviderDescriptor, 'configured'>[] = [
   },
   {
     id: 'google-ads',
-    name: 'Google Ads Keyword Planner / Keyword API',
+    name: 'Keyword Volume & CPC Provider API',
     category: 'keywords',
     tier: 'optional_paid',
     requiresKey: true,
-    envVarHint: 'GOOGLE_ADS_DEVELOPER_TOKEN / KEYWORD_PROVIDER_KEY',
+    envVarHint: 'KEYWORD_PROVIDER_API_KEY / GOOGLE_ADS_DEVELOPER_TOKEN',
     description:
-      'Supplies real search volume ranges, CPC bids, and paid competition metrics when configured.',
-    capabilities: ['Search Volume', 'CPC Bids', 'Paid Competition'],
+      'Connects an optional Keyword Volume/CPC REST endpoint (e.g. DataForSEO, Keywords Everywhere, or custom proxy) to populate live search volumes and CPC bids.',
+    capabilities: ['Exact Search Volume', 'CPC Bids', 'Paid Competition'],
   },
   {
     id: 'serp-api',
@@ -140,8 +429,8 @@ export const PROVIDER_CATALOG: Omit<ProviderDescriptor, 'configured'>[] = [
     requiresKey: true,
     envVarHint: 'SERP_API_KEY',
     description:
-      'Fetches live SERP rankings, featured snippets, and People Also Ask without scraping or CAPTCHA bypass.',
-    capabilities: ['Top Ranking URLs', 'SERP Features', 'Competitor Gap'],
+      'Fetches live SERP rankings, featured snippets, People Also Ask, and SERP-verified KD without scraping.',
+    capabilities: ['Top Ranking URLs', 'SERP Features', 'SERP-Verified KD'],
   },
   {
     id: 'traffic-api',

@@ -7,7 +7,15 @@ import {
   verifySessionToken,
 } from './lib/security/auth';
 
-const PUBLIC_PATHS = ['/login', '/api/auth/login', '/api/auth/logout', '/api/health', '/favicon.svg'];
+const PUBLIC_PATHS = [
+  '/login',
+  '/api/auth/login',
+  '/api/auth/logout',
+  '/api/health',
+  '/favicon.webp',
+  '/logo.webp',
+  '/logo-icon.webp',
+];
 
 export const onRequest = defineMiddleware(async (context, next) => {
   const { pathname } = context.url;
